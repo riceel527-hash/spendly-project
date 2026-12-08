@@ -2,9 +2,16 @@
   {
     "id": "12",
     "title": "Pizza night",
-    "amount": 17.5,
+    "amount": 41.2,
     "category": "Food",
     "date": "2026-10-14"
+  },
+  {
+    "id": "11",
+    "title": "Coffee with Sam",
+    "amount": 17,
+    "category": "Food",
+    "date": "2026-10-12"
   },
   {
     "id": "10",
@@ -64,7 +71,7 @@
   },
   {
     "id": "2",
-    "title": "Weeky Groceries",
+    "title": "Groceries",
     "amount": 92.4,
     "category": "Food",
     "date": "2026-09-04"

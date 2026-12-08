@@ -1,10 +1,28 @@
 import { getExpenses } from "@/lib/expenses"
-import { formatMoney, sum } from "@/lib/helpers";
+import { formatMoney, sum, getMonths } from "@/lib/helpers";
+import Filters from "@/components/Filters";
 import Link from "next/link";
 import DeleteButton from "@/components/DeleteButton";
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }) {
+  const { month, category } = searchParams;
   const expenses = await getExpenses();
+
+  if(expenses.length === 0) {
+    return (
+      <main>
+          <h1>Expenses</h1>
+          <p className="muted">No expenses yet</p>
+          <Link href="/expenses/new" className="button">+ Add Expenses</Link>
+         </main>
+    )
+  }
+
+  const months = getMonths(expenses);
+  const month = filters.month ?? months[0];
+  const category = filters.category ?? "all";
+  
+  const monthExpenses = expenses.filter((expense) => expense.date.startsWith(month));
 
   return (
    <main>
@@ -44,6 +62,13 @@ export default async function HomePage() {
 
   )
 }
+
+
+
+
+
+
+
 
 
 
